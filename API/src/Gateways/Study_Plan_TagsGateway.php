@@ -70,8 +70,12 @@ class Study_Plan_TagsGateway
         
         $stmt->execute();
         
-        $data = $stmt->fetch(PDO::FETCH_ASSOC);
-
+        $data = [];
+        
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $data[] = $row;
+        }
+        
         return $data;
     }
 

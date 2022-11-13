@@ -91,3 +91,4 @@ class UsersGateway
         return $stmt->rowCount();
     }
 }
+

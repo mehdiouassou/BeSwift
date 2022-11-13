@@ -30,7 +30,8 @@ $controller = null;
  * ad esempio: GET /study_plans/[ID]/tag, DELETE /study_plans/tag/[ID]/provatag, POST /study_plans/[ID]/tag content="Nuovo Tag"
  * per il momento funzionano richieste del genere: GET /study_plan_tags/[study_planID]/, DELETE /study_plan_tags/[study_planID]/provatag 
  */
-switch($url_parts[1]) {
+
+switch($url_parts[1] ?? null) {
     case "study_plans":
         $id = $url_parts[2] ?? null; //se url_parts non esiste allora metto null
         $gateway = new Study_PlansGateway($database);

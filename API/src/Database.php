@@ -2,9 +2,9 @@
 
 class Database
 {
-    public $host;
-    public $dbname;
-    public $user;
+    private $host;
+    private $dbname;
+    private $user;
     private $password;
     public
     function __construct( string $host, string $user, string $password, string $dbname)
@@ -18,7 +18,7 @@ class Database
     public function getConnection(): PDO
     {
         $dsn = "mysql:host=" . $this->host . ";dbname=" . $this->dbname;
-        
+
         return new PDO($dsn, $this->user, $this->password); //da fixare
     }
 }

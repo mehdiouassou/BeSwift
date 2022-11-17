@@ -1,6 +1,6 @@
 <?php
 
-class Study_Plan_TagsGateway
+class Study_Plan_TagsGateway implements Gateway
 {
     private $conn;
     

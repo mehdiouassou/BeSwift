@@ -1,6 +1,6 @@
 <?php
 
-class Study_Plan_TagsController
+class Study_Plan_TagsController implements Controller
 {
     private $gateway;
     public function __construct(Study_Plan_TagsGateway $gateway)
@@ -23,7 +23,7 @@ class Study_Plan_TagsController
         }
     }
 
-    private function processSingularRequest(string $method, ?string $id) : void
+    public function processSingularRequest(string $method, ?string $id) : void
     {
         switch ($method) {
             case "GET":
@@ -64,7 +64,7 @@ class Study_Plan_TagsController
         }
     }
 
-    private function processSingularRequestWithContent(string $method, ?string $id, ?string $content) : void //php non ammette overloading.
+    public function processSingularRequestWithContent(string $method, ?string $id, ?string $content) : void //php non ammette overloading.
     {
         switch ($method) {
             case "GET":
@@ -105,7 +105,7 @@ class Study_Plan_TagsController
         }
     }
 
-    private function processMultipleRequest(string $method) : void
+    public function processMultipleRequest(string $method) : void
     {
         switch ($method) {
             case "GET":
@@ -137,7 +137,7 @@ class Study_Plan_TagsController
         }
     }
 
-    private function getValidationErrors(array $data, bool $is_new = true): array
+    public function getValidationErrors(array $data, bool $is_new = true): array
     {
         $errors = [];
         

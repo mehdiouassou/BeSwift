@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 $classesDir = array (
+    "./src",
     "./src/Controllers",
     "./src/Gateways",
-    "./src"
 );
 
 foreach ($classesDir as $currentDir) {

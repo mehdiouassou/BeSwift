@@ -1,6 +1,6 @@
 <?php
 
-class Study_PlansController
+class Study_PlansController implements Controller
 {
     private $gateway;
     public function __construct(Study_PlansGateway $gateway)
@@ -19,7 +19,7 @@ class Study_PlansController
         }
     }
 
-    private function processSingularRequest(string $method, ?string $id) : void
+    public function processSingularRequest(string $method, ?string $id) : void
     {
         switch ($method) {
             case "GET":
@@ -59,7 +59,7 @@ class Study_PlansController
                 header("Allow: GET, PUT, DELETE");
         }
     }
-    private function processMultipleRequest(string $method) : void
+    public function processMultipleRequest(string $method) : void
     {
         switch ($method) {
             case "GET":
@@ -91,7 +91,7 @@ class Study_PlansController
         }
     }
 
-    private function getValidationErrors(array $data, bool $is_new = true): array
+    public function getValidationErrors(array $data, bool $is_new = true): array
     {
         $errors = [];
         

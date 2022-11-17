@@ -6,8 +6,7 @@ class Database
     private $dbname;
     private $user;
     private $password;
-    public
-    function __construct( string $host, string $user, string $password, string $dbname)
+    public function __construct( string $host, string $user, string $password, string $dbname)
     {
         $this->host = $host;
         $this->dbname = $dbname;

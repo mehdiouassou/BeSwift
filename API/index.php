@@ -22,7 +22,7 @@ header("Content-type: application/json; charset=UTF-8");
 
 $url_parts =  explode("/", $_SERVER["REQUEST_URI"]);
 $url_parts = array_filter($url_parts, function($value) { return !is_null($value) && $value !== ''; });
-$database = new Database("localhost", "YOUR_DB_USER", "YOUR_DB_PASSWORD", "be_swift_db");
+$database = new Database("localhost", "YOUR_DB_USER", "YOUR_DB_PASSWORD", "beswift_db");
 $controller = null;
 
 /*

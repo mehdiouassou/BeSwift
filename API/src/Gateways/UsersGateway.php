@@ -1,6 +1,6 @@
 <?php
 
-class UsersGateway implements Gateway
+class UsersGateway
 {
     private $conn;
     

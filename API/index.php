@@ -2,10 +2,25 @@
 
 declare(strict_types=1);
 
+
+if ( !isset($_SERVER [ 'PHP_AUTH_USER' ])) {
+    header ("WWW-Authenticate: Basic realm=\"Private Area\"");
+    header ("HTTP/1.0 401 Unauthorized"); 
+    echo "Credenziali mancanti."; 
+    exit;
+} else { 
+    if (! ($_SERVER['PHP_AUTH_USER'] == 'YOUR_API_USER' && ($_SERVER['PHP_AUTH_PW'] == 'YOUR_API_PASSWORD'))) {
+        header ("WWW-Authenticate: Basic realm=\"Private Area\"");
+        header ("HTTP/1.0 401 Unauthorized"); 
+        echo "Credenziali errate."; 
+        exit;
+    }
+}
+
 $classesDir = array (
-    "./src",
     "./src/Controllers",
     "./src/Gateways",
+    "./src"
 );
 
 foreach ($classesDir as $currentDir) {
@@ -22,7 +37,7 @@ header("Content-type: application/json; charset=UTF-8");
 
 $url_parts =  explode("/", $_SERVER["REQUEST_URI"]);
 $url_parts = array_filter($url_parts, function($value) { return !is_null($value) && $value !== ''; });
-$database = new Database("localhost", "YOUR_DB_USER", "YOUR_DB_PASSWORD", "beswift_db");
+$database = new Database("localhost", "YOUR_DB_USER", "YOUR_DB_PASSWORD", "be_swift_db");
 $controller = null;
 
 /*

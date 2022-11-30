@@ -75,7 +75,6 @@ class ContractsGateway
         
         $stmt->bindValue(":ID", $current["ID"], PDO::PARAM_INT);
 
-        echo strtotime($new["expiration_date"]);
         $stmt->execute();
         
         return $stmt->rowCount();

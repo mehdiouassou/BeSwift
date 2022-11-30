@@ -47,10 +47,10 @@ $controller = null;
  */
 
 switch($url_parts[1] ?? null) {
-    case "study_plans":
+    case "contracts":
         $id = $url_parts[2] ?? null; //se url_parts non esiste allora metto null
-        $gateway = new Study_PlansGateway($database);
-        $controller = new Study_PlansController($gateway);
+        $gateway = new ContractsGateway($database);
+        $controller = new ContractsController($gateway);
         $controller->processRequest($_SERVER["REQUEST_METHOD"], $id);
         break;
     case "users":
@@ -58,13 +58,6 @@ switch($url_parts[1] ?? null) {
         $gateway = new UsersGateway($database);
         $controller = new UsersController($gateway);
         $controller->processRequest($_SERVER["REQUEST_METHOD"], $id);
-        break;
-    case "study_plan_tags":
-        $study_planID = $url_parts[2] ?? null;
-        $content = $url_parts[3] ?? null;
-        $gateway = new Study_Plan_TagsGateway($database);
-        $controller = new Study_Plan_TagsController($gateway);
-        $controller->processRequest($_SERVER["REQUEST_METHOD"], $study_planID, $content);
         break;
     default:
         http_response_code(404);

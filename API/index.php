@@ -40,23 +40,29 @@ $url_parts = array_filter($url_parts, function($value) { return !is_null($value)
 $database = new Database("localhost", "YOUR_DB_USER", "YOUR_DB_PASSWORD", "be_swift_db");
 $controller = null;
 
-/*
- * Potrei integrare i study_plan_tag dentro study_plans creando costruttori diversi
- * ad esempio: GET /study_plans/[ID]/tag, DELETE /study_plans/tag/[ID]/provatag, POST /study_plans/[ID]/tag content="Nuovo Tag"
- * per il momento funzionano richieste del genere: GET /study_plan_tags/[study_planID]/, DELETE /study_plan_tags/[study_planID]/provatag 
- */
-
 switch($url_parts[1] ?? null) {
-    case "contracts":
-        $id = $url_parts[2] ?? null; //se url_parts non esiste allora metto null
-        $gateway = new ContractsGateway($database);
-        $controller = new ContractsController($gateway);
+    case "anagrafiche":
+        $id = $url_parts[2] ?? null;
+        $gateway = new AnagraficheGateway($database);
+        $controller = new AnagraficheController($gateway);
         $controller->processRequest($_SERVER["REQUEST_METHOD"], $id);
         break;
-    case "users":
+    case "contatti":
         $id = $url_parts[2] ?? null;
-        $gateway = new UsersGateway($database);
-        $controller = new UsersController($gateway);
+        $gateway = new ContattiGateway($database);
+        $controller = new ContattiController($gateway);
+        $controller->processRequest($_SERVER["REQUEST_METHOD"], $id);
+        break;
+    case "contratti":
+        $id = $url_parts[2] ?? null;
+        $gateway = new ContrattiGateway($database);
+        $controller = new ContrattiController($gateway);
+        $controller->processRequest($_SERVER["REQUEST_METHOD"], $id);
+        break;
+    case "sedi":
+        $id = $url_parts[2] ?? null;
+        $gateway = new SediGateway($database);
+        $controller = new SediController($gateway);
         $controller->processRequest($_SERVER["REQUEST_METHOD"], $id);
         break;
     default:

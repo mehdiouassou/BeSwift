@@ -17,7 +17,7 @@ class Database
         
     public function getConnection(): PDO
     {
-        $dsn = "mysql:host=localhost;dbname=beswift_db";
+        $dsn = "mysql:host=localhost;dbname=terranova_db";
         
         return new PDO($dsn, "YOUR_DB_USER", 'YOUR_DB_PASSWORD'); //da fixare
     }
